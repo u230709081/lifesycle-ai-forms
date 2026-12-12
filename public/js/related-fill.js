@@ -14,8 +14,8 @@
     const card = document.createElement('aside');
     card.className = 'derived-flash';
     card.setAttribute('role','status');
-    const safe = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-    card.innerHTML = `<div class="derived-flash-head"><span class="derived-check">✓</span><div><b>İlişkili alanlar dolduruldu</b><small>Kaynak soru: ${safe(sourceLabel)}</small></div><button type="button" aria-label="Bildirimi kapat">×</button></div><div class="derived-flash-value">${safe(value)}</div><small>${targets.length} alan aynı yanıttan dolduruldu</small>`;
+    const safe = text => String(text).replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
+    card.innerHTML = `<div class="derived-flash-head"><span class="derived-check">✓</span><div><b>Related fields filled</b><small>Source question: ${safe(sourceLabel)}</small></div><button type="button" aria-label="Dismiss notification">×</button></div><div class="derived-flash-value">${safe(value)}</div><small>${targets.length} field(s) filled from the same answer</small>`;
     document.body.append(card);
     card.querySelector('button').onclick = () => card.remove();
     clearTimeout(dismissTimer);
@@ -37,7 +37,7 @@
       target.value = value;
       target.dispatchEvent(new Event('input',{bubbles:true}));
       target.dataset.derivedFrom = key;
-      target.title = `“${sourceLabel}” yanıtından dolduruldu: ${value}`;
+      target.title = `Filled from “${sourceLabel}”: ${value}`;
       targets.push(target);
     });
     if (targets.length) announce(sourceLabel, value, targets);
