@@ -15,7 +15,7 @@ function placeProgressAboveQuestions(){
 function advanceCompletedSection(interactionWasRequired){
  const next=respondentApp?.querySelector('#nextSection');
  const completedToggle=respondentApp?.querySelector('#toggleCompleted');
- if(!next||next.disabled||completedToggle?.textContent.includes('Eksik alanları göster'))return;
+ if(!next||next.disabled||completedToggle?.textContent.includes('Show missing fields'))return;
  if(respondentApp.querySelector('.q-card .required'))return;
  if(!interactionWasRequired&&respondentApp.querySelector('.q-card'))return;
  next.click();

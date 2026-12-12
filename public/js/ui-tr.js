@@ -1,15 +1,15 @@
 window.FORMIKA_UI_TR = {
   fieldTypes: {
-    text: 'Kısa yanıt',
-    textarea: 'Uzun yanıt',
-    select: 'Açılır liste',
-    radio: 'Tek seçim',
-    checkbox: 'Çoklu seçim',
-    date: 'Tarih',
-    email: 'E-posta',
-    phone: 'Telefon',
-    number: 'Sayı',
-    file: 'Dosya'
+    text: 'Short answer',
+    textarea: 'Long answer',
+    select: 'Dropdown',
+    radio: 'Single choice',
+    checkbox: 'Multiple choice',
+    date: 'Date',
+    email: 'Email',
+    phone: 'Phone',
+    number: 'Number',
+    file: 'File'
   }
 };
 
